@@ -1,0 +1,102 @@
+openapi: 3.0.4
+info:
+  title: US Economic Indicators
+  description: >-
+    US Economic Indicators is an economic indicators API for the monthly US
+    Census Bureau releases: retail sales, housing starts, building permits, new
+    home sales, construction spending, durable goods orders and business
+    inventories. Every plan gets the latest value and period for each indicator;
+    paid plans add the previous value, month-over-month and year-over-year
+    change, and two years of history with history=true.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/economicindicators:
+    get:
+      summary: US Economic Indicators
+      description: Get the latest US Census monthly economic indicators
+      operationId: economicindicators
+      parameters:
+        - name: indicator
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            One indicator or a comma-separated list; leave it out for all
+            eleven. One of: retailsales, housingstarts, buildingpermits,
+            housingcompletions, newhomesales, newhomesupply,
+            constructionspending, durablegoods, corecapitalgoods,
+            businessinventories, inventorysalesratio
+          example: housingstarts
+        - name: history
+          in: query
+          schema:
+            type: boolean
+          required: false
+          description: Include the last 24 months for each indicator
+          example: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  count: 1
+                  indicators:
+                    - id: housingstarts
+                      name: Housing starts
+                      unit: thousands of units, annual rate
+                      period: 2026-10
+                      value: 1309
+                      previousValue: 1191
+                      change: 118
+                      changePercent: 9.9
+                      yearAgoValue: 1273
+                      yearOverYearPercent: 2.8
+                      history:
+                        - period: 2026-10
+                          value: 1309
+                        - period: 2026-09
+                          value: 1191
+                        - period: 2026-08
+                          value: 1280
+                  updatedAt: '2026-12-09T20:12:33.327Z'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
