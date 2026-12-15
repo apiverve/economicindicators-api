@@ -1,0 +1,16 @@
+name: apiverve_economicindicators
+description: "US Economic Indicators is an economic indicators API for the monthly US Census Bureau releases: retail sales, housing starts, building permits, new home sales, construction spending, durable goods orders and business inventories. Every plan gets the latest value and period for each indicator; paid plans add the previous value, month-over-month and year-over-year change, and two years of history with history=true."
+version: 1.2.8
+homepage: https://apiverve.com/marketplace/economicindicators?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/economicindicators-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
