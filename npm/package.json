@@ -1,6 +1,6 @@
 {
   "name": "@apiverve/economicindicators",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "US Economic Indicators is an economic indicators API for the monthly US Census Bureau releases: retail sales, housing starts, building permits, new home sales, construction spending, durable goods orders and business inventories. Every plan gets the latest value and period for each indicator; paid plans add the previous value, month-over-month and year-over-year change, and two years of history with history=true.",
   "main": "index.js",
   "types": "index.d.ts",
